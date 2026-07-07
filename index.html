@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estúdio Online</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(145deg, #0b0b1a 0%, #1a1a2e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 750px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 40px 35px;
+            box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #ffecd2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            text-shadow: 0 4px 20px rgba(245, 87, 108, 0.25);
+            display: inline-block;
+            padding-bottom: 6px;
+            border-bottom: 3px solid rgba(245, 87, 108, 0.4);
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 1.05rem;
+            margin-top: 8px;
+            letter-spacing: 0.3px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 28px;
+            padding: 22px 28px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: background 0.2s;
+        }
+
+        .section:hover {
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .section-title {
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 700;
+            font-size: 1.6rem;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid rgba(245, 87, 108, 0.2);
+            padding-bottom: 8px;
+        }
+
+        .section-title span {
+            font-size: 1.8rem;
+        }
+
+        .categoria-titulo {
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 600;
+            font-size: 1.3rem;
+            letter-spacing: 0.3px;
+            display: block;
+            margin-bottom: 10px;
+            margin-top: 18px;
+        }
+
+        .categoria-titulo:first-of-type {
+            margin-top: 0;
+        }
+
+        .custom-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            font-weight: 400;
+            user-select: none;
+            margin-bottom: 10px;
+        }
+
+        .custom-checkbox input[type="checkbox"] {
+            display: none;
+        }
+
+        .checkmark {
+            width: 24px;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .custom-checkbox input:checked+.checkmark {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            border-color: #f5576c;
+            box-shadow: 0 0 20px rgba(245, 87, 108, 0.4);
+        }
+
+        .checkmark::after {
+            content: "✓";
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+            opacity: 0;
+            transform: scale(0.6);
+            transition: all 0.2s ease;
+        }
+
+        .custom-checkbox input:checked+.checkmark::after {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .opcoes-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 24px;
+            margin-top: 4px;
+        }
+
+        .opcao-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.75);
+            font-weight: 400;
+            cursor: pointer;
+            user-select: none;
+            font-size: 0.95rem;
+        }
+
+        .opcao-item input[type="radio"],
+        .opcao-item input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.04);
+            transition: all 0.2s ease;
+            position: relative;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .opcao-item input[type="checkbox"] {
+            border-radius: 4px;
+        }
+
+        .opcao-item input[type="radio"]:checked {
+            border-color: #f5576c;
+            background: #f5576c;
+            box-shadow: 0 0 16px rgba(245, 87, 108, 0.4);
+        }
+
+        .opcao-item input[type="radio"]:checked::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .opcao-item input[type="checkbox"]:checked {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            border-color: #f5576c;
+            box-shadow: 0 0 16px rgba(245, 87, 108, 0.3);
+        }
+
+        .opcao-item input[type="checkbox"]:checked::after {
+            content: "✓";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .dica {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.8rem;
+            margin-top: 4px;
+            padding-left: 4px;
+        }
+
+        .campo-texto {
+            margin-top: 6px;
+            width: 100%;
+        }
+
+        .campo-texto label {
+            display: block;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 6px;
+            letter-spacing: 0.3px;
+        }
+
+        .campo-texto input,
+        .campo-texto select {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            color: #fff;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: border 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        .campo-texto input:focus,
+        .campo-texto select:focus {
+            border-color: #f5576c;
+            box-shadow: 0 0 0 3px rgba(245, 87, 108, 0.2);
+        }
+
+        .campo-texto input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .campo-texto select option {
+            background: #1a1a2e;
+            color: #fff;
+        }
+
+        .btn-enviar {
+            width: 100%;
+            padding: 18px 20px;
+            border: none;
+            border-radius: 40px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: #fff;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 28px rgba(245, 87, 108, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-enviar:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 36px rgba(245, 87, 108, 0.5);
+            background: linear-gradient(135deg, #f5a3ff 0%, #f76a7e 100%);
+        }
+
+        .btn-enviar:active {
+            transform: scale(0.97);
+        }
+
+        .icon-whats {
+            display: inline-block;
+            filter: drop-shadow(0 2px 8px rgba(37, 211, 102, 0.3));
+        }
+
+        /* Responsivo */
+        @media (max-width: 600px) {
+            .container {
+                padding: 28px 18px;
+                border-radius: 32px;
+            }
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            .section {
+                padding: 18px 18px;
+            }
+            .section-title {
+                font-size: 1.4rem;
+            }
+            .categoria-titulo {
+                font-size: 1.2rem;
+            }
+            .opcoes-grid {
+                gap: 10px 16px;
+            }
+            .btn-enviar {
+                font-size: 1.1rem;
+                padding: 16px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .section-title {
+                font-size: 1.2rem;
+            }
+            .categoria-titulo {
+                font-size: 1.0rem;
+            }
+            .opcao-item {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>🎧 Estúdio Online</h1>
+            <p>Crie sua música aqui com mais tecnologia</p>
+        </div>
+
+        <form id="formPedido" onsubmit="return false;">
+
+            <!-- 1. IDENTIFICAÇÃO -->
+            <div class="section">
+                <div class="section-title" style="font-size:1.4rem; border-bottom-color:rgba(255,255,255,0.1);">
+                    <span>👤</span> Identificação
+                </div>
+                <div class="campo-texto">
+                    <label for="nomeCompleto">Nome completo *</label>
+                    <input type="text" id="nomeCompleto" placeholder="Digite seu nome..." required />
+                </div>
+                <div class="campo-texto">
+                    <label for="idade">Idade *</label>
+                    <input type="number" id="idade" placeholder="Sua idade" required min="1" />
+                </div>
+                <div class="campo-texto">
+                    <label for="cidade">Cidade *</label>
+                    <input type="text" id="cidade" placeholder="Cidade onde mora" required />
+                </div>
+                <div style="margin-top: 12px;">
+                    <label style="color: rgba(255,255,255,0.7); font-size: 1rem; font-weight: 500; display: block; margin-bottom: 6px;">Sexo *</label>
+                    <div class="opcoes-grid">
+                        <label class="opcao-item">
+                            <input type="radio" name="sexo" value="Feminino" /> Feminino
+                        </label>
+                        <label class="opcao-item">
+                            <input type="radio" name="sexo" value="Masculino" /> Masculino
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. PERSONALIZAÇÃO DA MÚSICA -->
+            <div class="section">
+                <div class="section-title">
+                    <span>✨</span> Personalização da música
+                </div>
+
+                <label class="custom-checkbox">
+                    <input type="checkbox" id="personalizada" />
+                    <span class="checkmark"></span>
+                    Quero música personalizada
+                </label>
+                <div class="dica" style="padding-left: 38px; margin-bottom: 12px;">Marque se deseja uma criação exclusiva</div>
+
+                <!-- Destinatário com caixinhas -->
+                <span class="categoria-titulo">🎯 Para quem é a música?</span>
+                <div class="opcoes-grid">
+                    <label class="opcao-item">
+                        <input type="checkbox" value="Namorada" /> Namorada
+                    </label>
+                    <label class="opcao-item">
+                        <input type="checkbox" value="Empresa" /> Empresa
+                    </label>
+                    <label class="opcao-item">
+                        <input type="checkbox" value="Música com meu nome" /> Música com meu nome
+                    </label>
+                </div>
+                <div class="dica">Escolha uma ou mais opções</div>
+
+                <!-- Tipo de Voz -->
+                <span class="categoria-titulo">🎤 Tipo de voz</span>
+                <div class="opcoes-grid">
+                    <label class="opcao-item">
+                        <input type="radio" name="voz" value="Feminina" /> Feminina
+                    </label>
+                    <label class="opcao-item">
+                        <input type="radio" name="voz" value="Masculina" /> Masculina
+                    </label>
+                </div>
+
+                <!-- Ritmo -->
+                <span class="categoria-titulo">🥁 Escolha o ritmo (apenas um)</span>
+                <div class="opcoes-grid">
+                    <label class="opcao-item">
+                        <input type="radio" name="ritmo" value="Forró" /> Forró
+                    </label>
+                    <label class="opcao-item">
+                        <input type="radio" name="ritmo" value="Sertanejo" /> Sertanejo
+                    </label>
+                    <label class="opcao-item">
+                        <input type="radio" name="ritmo" value="Reggae" /> Reggae
+                    </label>
+                    <label class="opcao-item">
+                        <input type="radio" name="ritmo" value="Rap" /> Rap
+                    </label>
+                    <label class="opcao-item">
+                        <input type="radio" name="ritmo" value="Aleatório" /> Aleatório
+                    </label>
+                    <label class="opcao-item">
+                        <input type="radio" name="ritmo" value="Instrumental" /> Instrumental
+                    </label>
+                </div>
+                <div class="dica">Selecione apenas uma opção</div>
+
+                <!-- Duração -->
+                <span class="categoria-titulo">⏱️ Duração da música</span>
+                <div class="opcoes-grid">
+                    <label class="opcao-item">
+                        <input type="radio" name="minutos" value="1 minuto" /> 1 minuto
+                    </label>
+                    <label class="opcao-item">
+                        <input type="radio" name="minutos" value="2 minutos" /> 2 minutos
+                    </label>
+                </div>
+
+                <!-- Emoção -->
+                <span class="categoria-titulo">💖 Estilo emocional</span>
+                <div class="opcoes-grid">
+                    <label class="opcao-item">
+                        <input type="radio" name="emocao" value="Com emoção" /> Com emoção
+                    </label>
+                    <label class="opcao-item">
+                        <input type="radio" name="emocao" value="Sem emoção" /> Sem emoção
+                    </label>
+                </div>
+
+                <!-- Prazo -->
+                <span class="categoria-titulo">📅 Prazo de entrega (dias)</span>
+                <div class="opcoes-grid">
+                    <label class="opcao-item">
+                        <input type="radio" name="prazo" value="1 dia" /> 1 dia
+                    </label>
+                    <label class="opcao-item">
+                        <input type="radio" name="prazo" value="2 dias" /> 2 dias
+                    </label>
+                    <label class="opcao-item">
+                        <input type="radio" name="prazo" value="3 dias" /> 3 dias
+                    </label>
+                </div>
+                <div class="dica">Selecione apenas uma opção</div>
+
+                <!-- PLANOS MUSICAIS -->
+                <span class="categoria-titulo" style="margin-top: 24px;">💰 Planos Musicais</span>
+                <div class="opcoes-grid">
+                    <label class="opcao-item">
+                        <input type="checkbox" value="Plano Leve - R$40" /> Plano Leve - R$40
+                    </label>
+                    <label class="opcao-item">
+                        <input type="checkbox" value="Plano Médio - R$60" /> Plano Médio - R$60
+                    </label>
+                    <label class="opcao-item">
+                        <input type="checkbox" value="Plano Premium - R$100" /> Plano Premium - R$100
+                    </label>
+                </div>
+                <div class="dica">Escolha pelo menos um plano</div>
+
+            </div>
+
+            <!-- BOTÃO ENVIAR -->
+            <button type="button" id="btnEnviar" class="btn-enviar">
+                <span class="icon-whats">📲</span> Enviar pedido via WhatsApp
+            </button>
+
+        </form>
+
+        <div style="text-align: center; margin-top: 22px; color: rgba(255,255,255,0.2); font-size: 0.75rem; letter-spacing: 0.5px;">
+            Seu pedido será enviado diretamente para nossa equipe
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const btn = document.getElementById('btnEnviar');
+            const numeroWhats = '5577991130508';
+
+            // Campos de identificação
+            const nomeInput = document.getElementById('nomeCompleto');
+            const idadeInput = document.getElementById('idade');
+            const cidadeInput = document.getElementById('cidade');
+            const sexoRadios = document.querySelectorAll('input[name="sexo"]');
+
+            // Checkbox personalizada
+            const chkPersonalizada = document.getElementById('personalizada');
+
+            // Destinatários (checkboxes)
+            const destinoCheckboxes = document.querySelectorAll('.opcoes-grid input[type="checkbox"][value="Namorada"], .opcoes-grid input[type="checkbox"][value="Empresa"], .opcoes-grid input[type="checkbox"][value="Música com meu nome"]');
+
+            // Radios das categorias
+            const vozRadios = document.querySelectorAll('input[name="voz"]');
+            const ritmoRadios = document.querySelectorAll('input[name="ritmo"]');
+            const minutosRadios = document.querySelectorAll('input[name="minutos"]');
+            const emocaoRadios = document.querySelectorAll('input[name="emocao"]');
+            const prazoRadios = document.querySelectorAll('input[name="prazo"]');
+
+            // Planos (checkboxes)
+            const planosCheckboxes = document.querySelectorAll('.opcoes-grid input[type="checkbox"][value^="Plano"]');
+
+            function getSelectedValue(radios) {
+                for (let r of radios) {
+                    if (r.checked) return r.value;
+                }
+                return null;
+            }
+
+            function getCheckedValues(checkboxes) {
+                const values = [];
+                for (let cb of checkboxes) {
+                    if (cb.checked) values.push(cb.value);
+                }
+                return values;
+            }
+
+            function isAnyChecked(checkboxes) {
+                for (let cb of checkboxes) {
+                    if (cb.checked) return true;
+                }
+                return false;
+            }
+
+            function enviarPedido() {
+                // --- Validações ---
+                // Nome
+                const nome = nomeInput.value.trim();
+                if (nome === '') {
+                    alert('Por favor, preencha o seu nome completo.');
+                    nomeInput.focus();
+                    return;
+                }
+
+                // Idade
+                const idade = idadeInput.value.trim();
+                if (idade === '' || isNaN(idade) || parseInt(idade) < 1) {
+                    alert('Por favor, insira uma idade válida.');
+                    idadeInput.focus();
+                    return;
+                }
+
+                // Cidade
+                const cidade = cidadeInput.value.trim();
+                if (cidade === '') {
+                    alert('Por favor, preencha a cidade onde mora.');
+                    cidadeInput.focus();
+                    return;
+                }
+
+                // Sexo
+                const sexo = getSelectedValue(sexoRadios);
+                if (!sexo) {
+                    alert('Selecione o sexo (Feminino ou Masculino).');
+                    return;
+                }
+
+                // Destinatários (pelo menos um)
+                const destinos = getCheckedValues(destinoCheckboxes);
+                if (destinos.length === 0) {
+                    alert('Selecione pelo menos um destinatário (Namorada, Empresa ou Música com meu nome).');
+                    return;
+                }
+
+                // Voz
+                const voz = getSelectedValue(vozRadios);
+                if (!voz) {
+                    alert('Selecione o tipo de voz.');
+                    return;
+                }
+
+                // Ritmo
+                const ritmo = getSelectedValue(ritmoRadios);
+                if (!ritmo) {
+                    alert('Selecione um ritmo.');
+                    return;
+                }
+
+                // Minutos
+                const minutos = getSelectedValue(minutosRadios);
+                if (!minutos) {
+                    alert('Selecione a duração da música.');
+                    return;
+                }
+
+                // Emoção
+                const emocao = getSelectedValue(emocaoRadios);
+                if (!emocao) {
+                    alert('Selecione o estilo emocional.');
+                    return;
+                }
+
+                // Prazo
+                const prazo = getSelectedValue(prazoRadios);
+                if (!prazo) {
+                    alert('Selecione o prazo de entrega.');
+                    return;
+                }
+
+                // Planos (pelo menos um)
+                const planos = getCheckedValues(planosCheckboxes);
+                if (planos.length === 0) {
+                    alert('Selecione pelo menos um plano musical.');
+                    return;
+                }
+
+                // --- Montar mensagem ---
+                const personalizada = chkPersonalizada.checked ? 'Sim' : 'Não';
+                const destinosStr = destinos.join(', ');
+                const planosStr = planos.join(', ');
+
+                let mensagem = '🎵 *Pedido - Estúdio Online* 🎵\n\n';
+                mensagem += `👤 *Nome:* ${nome}\n`;
+                mensagem += `📅 *Idade:* ${idade}\n`;
+                mensagem += `📍 *Cidade:* ${cidade}\n`;
+                mensagem += `⚥ *Sexo:* ${sexo}\n`;
+                mensagem += `📌 *Música personalizada:* ${personalizada}\n`;
+                mensagem += `🎯 *Destinatário(s):* ${destinosStr}\n`;
+                mensagem += `🎤 *Tipo de voz:* ${voz}\n`;
+                mensagem += `🥁 *Ritmo:* ${ritmo}\n`;
+                mensagem += `⏱️ *Duração:* ${minutos}\n`;
+                mensagem += `💖 *Emoção:* ${emocao}\n`;
+                mensagem += `📅 *Prazo de entrega:* ${prazo}\n`;
+                mensagem += `💰 *Plano(s):* ${planosStr}\n\n`;
+                mensagem += '💬 Gostaria de fazer esse pedido! Aguardo retorno.';
+
+                const textoCodificado = encodeURIComponent(mensagem);
+                const url = `https://api.whatsapp.com/send?phone=${numeroWhats}&text=${textoCodificado}`;
+                window.open(url, '_blank');
+            }
+
+            btn.addEventListener('click', enviarPedido);
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && e.target.closest('.container')) {
+                    e.preventDefault();
+                    enviarPedido();
+                }
+            });
+
+        })();
+    </script>
+
+</body>
+</html>
